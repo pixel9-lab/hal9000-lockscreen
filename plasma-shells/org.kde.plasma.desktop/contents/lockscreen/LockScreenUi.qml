@@ -434,14 +434,21 @@ Item {
                 }
 
                 actionItems: [
-                    // 2001: Sleep + Switch User removed. Hibernate kept (hidden on
-                    // this machine; keeps the GridLayout non-empty).
+                    // 2001: Sleep + Switch User + Hibernate all removed (2026-12-31).
+                    // Hibernate button KEPT but forced invisible: SessionManagementScreen.qml
+                    // computes singleRowWidth from children[0].implicitWidth, so an EMPTY
+                    // actionItems list would throw a TypeError. visible:false keeps
+                    // children[0] alive for that binding while hiding the row (invisible
+                    // children are excluded from the GridLayout implicit size, so it
+                    // collapses). Was: visible: sessionManagement.canHibernate — that is
+                    // TRUE on this box (swap+resume configured), which is why the button
+                    // showed; user wants it gone.
                     ActionButton {
                         Layout.alignment: Qt.AlignHCenter | Qt.AlignTop
                         text: i18ndc("plasma_shell_org.kde.plasma.desktop", "@action:button", "&Hibernate")
                         icon.name: "system-suspend-hibernate"
                         onClicked: sessionManagement.hibernate()
-                        visible: sessionManagement.canHibernate
+                        visible: false
                     }
                 ]
 
