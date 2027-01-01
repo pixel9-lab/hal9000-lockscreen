@@ -64,7 +64,7 @@ Item {
             }
             // 2001: HAL's refusal — the prototype's beat on the real
             // auth-failure path (was: generic "Unlocking failed")
-            const msg = "i'm afraid i can't do that, dave.";
+            const msg = "I'm afraid I can't do that";
             lockScreenUi.handleMessage(msg);
             root.clearPassword();
             authenticator.startAuthenticating();
