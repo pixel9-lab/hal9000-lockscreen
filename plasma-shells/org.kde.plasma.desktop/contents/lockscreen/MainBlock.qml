@@ -65,8 +65,27 @@ SessionManagementScreen {
             Layout.fillWidth: true
             text: PasswordSync.password
 
-            placeholderText: i18ndc("plasma_shell_org.kde.plasma.desktop", "@info:placeholder in text field", "Password")
+            placeholderText: "passphrase"
+            placeholderTextColor: "#6f6f74"
+            // 2001: match the greeter's field exactly — same placeholder
+            // wording, and no reveal (eye) action; the greeter's field has none
+            rightActions: []
             focus: true
+
+            // 2001: thin-underline field treatment (prototype) — hairline
+            // baseline, red on focus, no box
+            background: Item {
+                implicitHeight: 36
+                Rectangle {
+                    id: lockPassLine
+                    anchors.bottom: parent.bottom
+                    anchors.left: parent.left
+                    anchors.right: parent.right
+                    height: 1
+                    color: passwordBox.activeFocus ? "#ff3b30" : "#2b2b2f"
+                    Behavior on color { ColorAnimation { duration: 200 } }
+                }
+            }
 
             // In Qt this is implicitly active based on focus rather than visibility
             // in any other application having a focussed invisible object would be weird
@@ -118,11 +137,25 @@ SessionManagementScreen {
             Layout.preferredWidth: loginButton.Layout.preferredHeight
 
             icon.name: LayoutMirroring.enabled ? "go-previous" : "go-next"
+            // 2001: ghost arrow — no box, dim icon, brightens on hover
+            icon.color: loginButton.hovered ? "#e8e8ea" : "#9a9a9e"
+            background: Item {}
 
             onClicked: sessionManager.startLogin()
             Keys.onEnterPressed: clicked()
             Keys.onReturnPressed: clicked()
         }
+    }
+
+    // 2001: hint line
+    Text {
+        id: lockHint
+        Layout.fillWidth: true
+        text: "press enter to unlock"
+        color: "#6f6f74"
+        font.pixelSize: 10
+        font.capitalization: Font.AllUppercase
+        horizontalAlignment: Text.AlignHCenter
     }
 
     component FailableLabel : PlasmaComponents3.Label {

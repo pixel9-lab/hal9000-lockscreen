@@ -62,7 +62,9 @@ Item {
             if (kind != 0) { // if this is coming from the noninteractive authenticators
                 return;
             }
-            const msg = i18ndc("plasma_shell_org.kde.plasma.desktop", "@info:status", "Unlocking failed");
+            // 2001: HAL's refusal — the prototype's beat on the real
+            // auth-failure path (was: generic "Unlocking failed")
+            const msg = "i'm afraid i can't do that, dave.";
             lockScreenUi.handleMessage(msg);
             root.clearPassword();
             authenticator.startAuthenticating();
@@ -272,11 +274,53 @@ Item {
             source: "HalVideo.qml"
         }
 
+        // 2001 minimal HAL port (2027-01-01): readability veil + camera
+        // status — same treatment as the greeter (hal99-proto prototype).
+        Rectangle {
+            anchors.fill: parent
+            gradient: Gradient {
+                GradientStop { position: 0.00; color: "#59000000" }
+                GradientStop { position: 0.22; color: "#00000000" }
+                GradientStop { position: 0.72; color: "#00000000" }
+                GradientStop { position: 1.00; color: "#80000000" }
+            }
+        }
+        Item {
+            id: halStatus
+            anchors.top: parent.top
+            anchors.left: parent.left
+            anchors.margins: Kirigami.Units.largeSpacing
+            height: 12
+            Rectangle {
+                id: halDot
+                anchors.verticalCenter: parent.verticalCenter
+                width: 8
+                height: 8
+                radius: 4
+                color: "#ff3b30"
+                SequentialAnimation on opacity {
+                    loops: Animation.Infinite
+                    NumberAnimation { from: 1; to: 0.25; duration: 800; easing.type: Easing.InOutQuad }
+                    NumberAnimation { from: 0.25; to: 1; duration: 800; easing.type: Easing.InOutQuad }
+                }
+            }
+            Text {
+                anchors.verticalCenter: parent.verticalCenter
+                anchors.left: halDot.right
+                anchors.leftMargin: 10
+                text: "HAL 9000 · ALL SYSTEMS NOMINAL"
+                color: "#9a9a9e"
+                font.pixelSize: 10
+                font.capitalization: Font.AllUppercase
+            }
+        }
+
         DropShadow {
             id: clockShadow
             anchors.fill: clock
             source: clock
-            visible: !lockScreenUi.softwareRendering && config.alwaysShowClock
+            // 2001: clock hidden — approved design has no data/time
+            visible: false
             radius: 7
             verticalOffset: 0.8
             samples: 15
@@ -294,7 +338,8 @@ Item {
         Clock {
             id: clock
             property Item shadow: clockShadow
-            visible: y > 0 && config.alwaysShowClock
+            // 2001: clock hidden — approved design has no data/time
+            visible: false
             anchors.horizontalCenter: parent.horizontalCenter
             y: (mainBlock.userList.y + mainStack.y)/2 - height/2
             Layout.alignment: Qt.AlignBaseline
@@ -331,6 +376,10 @@ Item {
                 left: parent.left
                 right: parent.right
             }
+            // 2001: raise the prompt block into the upper third — matches the
+            // greeter's raised login column (measured: field was at 0.586 of
+            // screen height vs the greeter's 0.328)
+            y: -340
             height: lockScreenRoot.height + Kirigami.Units.gridUnit * 3
             focus: true //StackView is an implicit focus scope, so we need to give this focus so the item inside will have it
 
