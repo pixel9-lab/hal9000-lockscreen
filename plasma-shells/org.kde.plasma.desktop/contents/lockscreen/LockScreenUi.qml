@@ -460,15 +460,17 @@ Item {
                 }
 
                 notificationMessage: {
+                    // 2001: root.notification deliberately NOT shown here —
+                    // it was double-displayed (this label above the field +
+                    // MainBlock's lockHint below it). The small lockHint line
+                    // is the single refusal display, matching the greeter.
+                    // Caps Lock / Slow Keys warnings still show here.
                     const parts = [];
                     if (capsLockState.locked) {
                         parts.push(i18ndc("plasma_shell_org.kde.plasma.desktop", "@info:status", "Caps Lock is on"));
                     }
                     if (accessibilityStatus.slowKeysEnabled) {
                         parts.push(i18ndc("plasma_shell_org.kde.plasma.desktop", "@info:status", "Slow Keys are enabled"));
-                    }
-                    if (root.notification) {
-                        parts.push(root.notification);
                     }
                     return parts.join(" • ");
                 }
