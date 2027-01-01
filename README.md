@@ -1,18 +1,25 @@
 # HAL 9000 lock screen — 2001: A Space Odyssey
 
-KDE Plasma lock screen theme: the HAL 9000 monitoring-loop video plays behind
-the lock screen, and the UI is reduced to a single Hibernate action.
+KDE Plasma lock screen theme: the HAL 9000 monitoring-loop footage plays behind
+a minimal interface — pulsing status dot ("HAL 9000 · ALL SYSTEMS NOMINAL"),
+hairline unlock field raised into the upper third, ghost arrow, hint line that
+doubles as the wrong-password refusal — and the action bar is reduced to a
+single Hibernate button.
 
 ![lock screen](screenshots/lockscreen.png)
 
 ## What's inside
 
 - `plasma-shells/org.kde.plasma.desktop/` — user-level override of the Plasma
-  lock screen (`metadata.json` + `contents/lockscreen/`). `LockScreenUi.qml`
-  carries the UI cleanup (Hibernate-only actions, no user list, no Switch
-  User); `HalVideo.qml` is the `MediaPlayer`/`VideoOutput` video layer, loaded
-  with a small delay and faded in on `PlayingState` so first-frame decode stays
-  off the window-mapping critical path.
+  shell package (`metadata.json` + `contents/lockscreen/`).
+  `LockScreenUi.qml` carries the 2001 treatment (veil gradient, pulsing status
+  dot, raised prompt block, refusal message) and the UI cleanup (Hibernate-only
+  actions, no user list, no Switch User, clock hidden); `MainBlock.qml` is the
+  hairline unlock field (thin underline, `passphrase` placeholder, ghost
+  arrow, no reveal/eye icon) with the hint line; `HalVideo.qml` is the
+  `MediaPlayer`/`VideoOutput` video layer, loaded with a small delay and faded
+  in on `PlayingState` so first-frame decode stays off the window-mapping
+  critical path.
 - `scripts/hal9000-locker-fix.sh` — wraps `/usr/libexec/kscreenlocker_greet`
   to force software FFmpeg decode (see below). Idempotent; `--revert` restores
   the stock binary.
@@ -39,9 +46,24 @@ the lock screen, and the UI is reduced to a single Hibernate action.
 ## Install
 
 1. Copy the `org.kde.plasma.desktop` tree (`metadata.json` + `contents/`) to
-   `~/.local/share/plasma/shells/`.
+   `~/.local/share/plasma/shells/`. Copy the **whole** tree, not just the
+   lockscreen files: KPackage resolves the shell package from
+   `~/.local/share` with no per-file fallback, so a partial overlay breaks
+   other shell components (e.g. the logout dialog).
 2. `sudo bash scripts/hal9000-locker-fix.sh`
 3. Lock the screen (`loginctl lock-session`) to check it.
+
+## Layout notes
+
+- The prompt block is raised into the upper third of the screen (field center
+  ≈ 31% of screen height), under a dark veil gradient that keeps the text
+  readable over bright footage.
+- Hairline unlock field: thin underline, `passphrase` placeholder, faint ghost
+  arrow to the right — the stock reveal (eye) icon is removed.
+- Status dot top-left: pulsing red dot + `HAL 9000 · ALL SYSTEMS NOMINAL`.
+- Hint line under the field: `PRESS ENTER TO UNLOCK` (rendered uppercase). On
+  a wrong password it becomes `I'm afraid I can't do that`.
+- Clock hidden; no avatar/user list; Hibernate is the only action.
 
 ## Why the software-decode wrapper
 
