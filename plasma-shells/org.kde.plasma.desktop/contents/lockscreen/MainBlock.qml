@@ -65,10 +65,10 @@ SessionManagementScreen {
             Layout.fillWidth: true
             text: PasswordSync.password
 
-            placeholderText: "passphrase"
-            placeholderTextColor: "#6f6f74"
-            // 2001: match the greeter's field exactly — same placeholder
-            // wording, and no reveal (eye) action; the greeter's field has none
+            // 2001: bare field — no placeholder (the component defaults to
+            // "Password"), no reveal (eye) action; matches the greeter
+            // exactly
+            placeholderText: ""
             rightActions: []
             focus: true
 
@@ -136,8 +136,8 @@ SessionManagementScreen {
             Layout.preferredHeight: passwordBox.implicitHeight
             Layout.preferredWidth: loginButton.Layout.preferredHeight
 
-            icon.name: LayoutMirroring.enabled ? "go-previous" : "go-next"
-            // 2001: ghost arrow — no box, dim icon, brightens on hover
+            // 2001: return symbol (⏎) — no box, dim, brightens on hover
+            icon.source: Qt.resolvedUrl("icons/return.svg")
             icon.color: loginButton.hovered ? "#e8e8ea" : "#9a9a9e"
             background: Item {}
 
@@ -147,14 +147,16 @@ SessionManagementScreen {
         }
     }
 
-    // 2001: hint line
+    // 2001: refusal line — shows root.notification (HAL's message on
+    // failed unlock, cleared by notificationRemoveTimer after 3 s).
+    // Static hint removed 2027-01-01 (bare field).
     Text {
         id: lockHint
         Layout.fillWidth: true
-        text: "press enter to unlock"
-        color: "#6f6f74"
-        font.pixelSize: 10
-        font.capitalization: Font.AllUppercase
+        visible: text !== ""
+        text: root.notification
+        color: "#c9c9cc"
+        font.pixelSize: 12
         horizontalAlignment: Text.AlignHCenter
     }
 
@@ -193,10 +195,6 @@ SessionManagementScreen {
         }
     }
 
-    FailableLabel {
-        kind: ScreenLocker.Authenticator.Fingerprint
-        label: i18ndc("plasma_shell_org.kde.plasma.desktop", "@info:usagetip", "(or scan your fingerprint on the reader)")
-    }
     FailableLabel {
         kind: ScreenLocker.Authenticator.Smartcard
         label: i18ndc("plasma_shell_org.kde.plasma.desktop", "@info:usagetip", "(or scan your smartcard)")

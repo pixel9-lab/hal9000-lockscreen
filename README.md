@@ -2,8 +2,9 @@
 
 KDE Plasma lock screen theme: the HAL 9000 monitoring-loop footage plays behind
 a minimal interface — pulsing status dot ("HAL 9000 · ALL SYSTEMS NOMINAL"),
-hairline unlock field raised into the upper third, ghost arrow, hint line that
-doubles as the wrong-password refusal — and no visible action buttons.
+hairline unlock field raised into the upper third with a return-symbol (⏎)
+submit — no placeholder, no hint line; the wrong-password refusal appears on
+failure — and no visible action buttons.
 
 ![lock screen](screenshots/lockscreen.png)
 
@@ -16,8 +17,9 @@ doubles as the wrong-password refusal — and no visible action buttons.
   action buttons, no user list, no Switch User, clock hidden; the Hibernate
   button is hidden — kept as a single invisible child only because an empty
   `actionItems` list trips a Plasma layout binding); `MainBlock.qml` is the
-  hairline unlock field (thin underline, `passphrase` placeholder, ghost
-  arrow, no reveal/eye icon) with the hint line; `HalVideo.qml` is the
+  hairline unlock field (thin underline, bare — no placeholder, return symbol
+  ⏎ submit, no reveal/eye icon); the refusal line is bound to the
+  auth-failure notification; `HalVideo.qml` is the
   `MediaPlayer`/`VideoOutput` video layer, loaded with a small delay and faded
   in on `PlayingState` so first-frame decode stays off the window-mapping
   critical path.
@@ -59,11 +61,12 @@ doubles as the wrong-password refusal — and no visible action buttons.
 - The prompt block is raised into the upper third of the screen (field center
   ≈ 31% of screen height), under a dark veil gradient that keeps the text
   readable over bright footage.
-- Hairline unlock field: thin underline, `passphrase` placeholder, faint ghost
-  arrow to the right — the stock reveal (eye) icon is removed.
+- Hairline unlock field: thin underline, bare (no placeholder), return symbol
+  (⏎) to the right — the stock reveal (eye) icon and the fingerprint prompt
+  are removed.
 - Status dot top-left: pulsing red dot + `HAL 9000 · ALL SYSTEMS NOMINAL`.
-- Hint line under the field: `PRESS ENTER TO UNLOCK` (rendered uppercase). On
-  a wrong password it becomes `I'm afraid I can't do that`.
+- No static hint line. On a wrong password the refusal
+  `I'm afraid I can't do that` appears under the field.
 - Clock hidden; no avatar/user list; no visible action buttons (Hibernate is
   hidden — see the `actionItems` comment in `LockScreenUi.qml`).
 
