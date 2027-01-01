@@ -3,8 +3,7 @@
 KDE Plasma lock screen theme: the HAL 9000 monitoring-loop footage plays behind
 a minimal interface — pulsing status dot ("HAL 9000 · ALL SYSTEMS NOMINAL"),
 hairline unlock field raised into the upper third, ghost arrow, hint line that
-doubles as the wrong-password refusal — and the action bar is reduced to a
-single Hibernate button.
+doubles as the wrong-password refusal — and no visible action buttons.
 
 ![lock screen](screenshots/lockscreen.png)
 
@@ -13,8 +12,10 @@ single Hibernate button.
 - `plasma-shells/org.kde.plasma.desktop/` — user-level override of the Plasma
   shell package (`metadata.json` + `contents/lockscreen/`).
   `LockScreenUi.qml` carries the 2001 treatment (veil gradient, pulsing status
-  dot, raised prompt block, refusal message) and the UI cleanup (Hibernate-only
-  actions, no user list, no Switch User, clock hidden); `MainBlock.qml` is the
+  dot, raised prompt block, refusal message) and the UI cleanup (no visible
+  action buttons, no user list, no Switch User, clock hidden; the Hibernate
+  button is hidden — kept as a single invisible child only because an empty
+  `actionItems` list trips a Plasma layout binding); `MainBlock.qml` is the
   hairline unlock field (thin underline, `passphrase` placeholder, ghost
   arrow, no reveal/eye icon) with the hint line; `HalVideo.qml` is the
   `MediaPlayer`/`VideoOutput` video layer, loaded with a small delay and faded
@@ -63,7 +64,8 @@ single Hibernate button.
 - Status dot top-left: pulsing red dot + `HAL 9000 · ALL SYSTEMS NOMINAL`.
 - Hint line under the field: `PRESS ENTER TO UNLOCK` (rendered uppercase). On
   a wrong password it becomes `I'm afraid I can't do that`.
-- Clock hidden; no avatar/user list; Hibernate is the only action.
+- Clock hidden; no avatar/user list; no visible action buttons (Hibernate is
+  hidden — see the `actionItems` comment in `LockScreenUi.qml`).
 
 ## Why the software-decode wrapper
 
